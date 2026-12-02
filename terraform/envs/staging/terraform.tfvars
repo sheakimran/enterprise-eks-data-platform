@@ -1,0 +1,25 @@
+environment               = "staging"
+region                    = "us-east-1"
+vpc_cidr                  = "10.20.0.0/16"
+cluster_version           = "1.35"
+admin_cidr                = "203.0.113.10/32"
+endpoint_public_access    = true
+system_instance_types     = ["m6i.large"]
+system_desired_size       = 2
+system_min_size           = 2
+system_max_size           = 4
+db_instance_class         = "db.t4g.small"
+db_replica_instance_class = "db.t4g.small"
+analytics_instance_class  = "db.t4g.small"
+db_allocated_storage      = 50
+db_max_allocated_storage  = 200
+create_db_replicas        = false
+enable_analytics          = false
+deletion_protection       = false
+multi_az                  = false
+backup_retention_days     = 7
+bastion_instance_type     = "t3.micro"
+tags = {
+  Owner      = "platform-team"
+  CostCenter = "engineering"
+}

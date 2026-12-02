@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/sheakimran/eks-istio-data-platform/api-gateway
+
+istio:
+  host: api-gateway.test.example.com
+
+externalSecret:
+  enabled: false

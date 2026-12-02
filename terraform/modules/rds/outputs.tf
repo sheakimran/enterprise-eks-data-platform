@@ -1,0 +1,12 @@
+output "identifier" { value = aws_db_instance.primary.identifier }
+output "endpoint" { value = aws_db_instance.primary.endpoint }
+output "address" { value = aws_db_instance.primary.address }
+output "port" { value = aws_db_instance.primary.port }
+output "database_name" { value = aws_db_instance.primary.db_name }
+output "security_group_id" { value = aws_security_group.this.id }
+output "writer_secret_arn" { value = aws_secretsmanager_secret.writer.arn }
+output "writer_secret_name" { value = aws_secretsmanager_secret.writer.name }
+output "read_replica_endpoint" { value = var.create_read_replica ? aws_db_instance.replica[0].endpoint : null }
+output "reader_secret_arn" { value = var.create_read_replica ? aws_secretsmanager_secret.reader[0].arn : null }
+output "reader_secret_name" { value = var.create_read_replica ? aws_secretsmanager_secret.reader[0].name : null }
+output "kms_key_arn" { value = aws_kms_key.this.arn }

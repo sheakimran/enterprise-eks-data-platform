@@ -1,0 +1,152 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: platform-infra
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - list:
+              elements:
+                - env: test
+                - env: staging
+                - env: prod
+          - list:
+              elements:
+                - app: istio-base
+                  namespace: istio-system
+                  repoURL: https://istio-release.storage.googleapis.com/charts
+                  chart: base
+                  version: 1.24.2
+                  wave: "-20"
+                - app: istiod
+                  namespace: istio-system
+                  repoURL: https://istio-release.storage.googleapis.com/charts
+                  chart: istiod
+                  version: 1.24.2
+                  wave: "-19"
+                - app: istio-ingressgateway
+                  namespace: istio-system
+                  repoURL: https://istio-release.storage.googleapis.com/charts
+                  chart: gateway
+                  version: 1.24.2
+                  wave: "-18"
+                - app: cert-manager
+                  namespace: cert-manager
+                  repoURL: https://charts.jetstack.io
+                  chart: cert-manager
+                  version: v1.17.0
+                  wave: "-17"
+                - app: external-secrets
+                  namespace: external-secrets
+                  repoURL: https://charts.external-secrets.io
+                  chart: external-secrets
+                  version: 0.14.0
+                  wave: "-16"
+                - app: metrics-server
+                  namespace: kube-system
+                  repoURL: https://kubernetes-sigs.github.io/metrics-server/
+                  chart: metrics-server
+                  version: 3.12.2
+                  wave: "-15"
+                - app: kube-prometheus-stack
+                  namespace: observability
+                  repoURL: https://prometheus-community.github.io/helm-charts
+                  chart: kube-prometheus-stack
+                  version: 69.2.0
+                  wave: "-14"
+                - app: loki
+                  namespace: observability
+                  repoURL: https://grafana.github.io/helm-charts
+                  chart: loki
+                  version: 6.24.0
+                  wave: "-13"
+                - app: promtail
+                  namespace: observability
+                  repoURL: https://grafana.github.io/helm-charts
+                  chart: promtail
+                  version: 6.16.0
+                  wave: "-12"
+                - app: tempo
+                  namespace: observability
+                  repoURL: https://grafana.github.io/helm-charts
+                  chart: tempo
+                  version: 1.18.0
+                  wave: "-11"
+                - app: kiali-server
+                  namespace: observability
+                  repoURL: https://kiali.org/helm-charts
+                  chart: kiali-server
+                  version: 2.4.0
+                  wave: "-10"
+                - app: karpenter
+                  namespace: karpenter
+                  repoURL: oci://public.ecr.aws/karpenter
+                  chart: karpenter
+                  version: 1.6.0
+                  wave: "-9"
+                - app: strimzi-kafka-operator
+                  namespace: kafka
+                  repoURL: https://strimzi.io/charts/
+                  chart: strimzi-kafka-operator
+                  version: 0.45.0
+                  wave: "-8"
+                - app: redis
+                  namespace: redis
+                  repoURL: https://charts.bitnami.com/bitnami
+                  chart: redis
+                  version: 20.6.1
+                  wave: "-7"
+                - app: kyverno
+                  namespace: kyverno
+                  repoURL: https://kyverno.github.io/kyverno/
+                  chart: kyverno
+                  version: 3.3.5
+                  wave: "-6"
+                - app: kubecost
+                  namespace: kubecost
+                  repoURL: https://kubecost.github.io/cost-analyzer/
+                  chart: cost-analyzer
+                  version: 2.5.0
+                  wave: "-5"
+  template:
+    metadata:
+      name: "{{ .app }}-{{ .env }}"
+      labels:
+        platform.example.com/environment: "{{ .env }}"
+        platform.example.com/component: infrastructure
+      annotations:
+        argocd.argoproj.io/sync-wave: "{{ .wave }}"
+    spec:
+      project: platform
+      sources:
+        - repoURL: "{{ .repoURL }}"
+          chart: "{{ .chart }}"
+          targetRevision: "{{ .version }}"
+          helm:
+            releaseName: "{{ .app }}"
+            valueFiles:
+              - $values/gitops/values/{{ .env }}/infra/{{ .app }}.yaml
+        - repoURL: https://github.com/sheakimran/eks-istio-data-platform.git
+          targetRevision: main
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .namespace }}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+          - ApplyOutOfSyncOnly=true
+        retry:
+          limit: 5
+          backoff:
+            duration: 10s
+            factor: 2
+            maxDuration: 3m

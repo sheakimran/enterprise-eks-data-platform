@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/sheakimran/eks-istio-data-platform/analytics-service
+
+istio:
+  host: analytics-service.test.example.com
+
+externalSecret:
+  enabled: false

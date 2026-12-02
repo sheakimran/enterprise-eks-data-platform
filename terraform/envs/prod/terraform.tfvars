@@ -1,0 +1,25 @@
+environment               = "prod"
+region                    = "us-east-1"
+vpc_cidr                  = "10.30.0.0/16"
+cluster_version           = "1.35"
+admin_cidr                = "203.0.113.10/32"
+endpoint_public_access    = false
+system_instance_types     = ["m6i.xlarge"]
+system_desired_size       = 3
+system_min_size           = 3
+system_max_size           = 6
+db_instance_class         = "db.r6g.large"
+db_replica_instance_class = "db.r6g.large"
+analytics_instance_class  = "db.r6g.xlarge"
+db_allocated_storage      = 100
+db_max_allocated_storage  = 1000
+create_db_replicas        = true
+enable_analytics          = true
+deletion_protection       = true
+multi_az                  = true
+backup_retention_days     = 14
+bastion_instance_type     = "t3.small"
+tags = {
+  Owner      = "platform-team"
+  CostCenter = "production"
+}

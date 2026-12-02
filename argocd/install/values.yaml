@@ -1,0 +1,55 @@
+global:
+  domain: argocd.test.example.com
+configs:
+  params:
+    server.insecure: true
+  cm:
+    url: https://argocd.test.example.com
+    timeout.reconciliation: 120s
+    application.resourceTrackingMethod: annotation
+  rbac:
+    policy.default: role:readonly
+    policy.csv: |
+      p, role:platform-admin, applications, *, */*, allow
+      p, role:platform-admin, clusters, get, *, allow
+      p, role:platform-admin, projects, get, *, allow
+      p, role:platform-admin, repositories, get, *, allow
+      g, platform-team, role:platform-admin
+server:
+  replicas: 2
+  service:
+    type: ClusterIP
+  ingress:
+    enabled: true
+    ingressClassName: istio
+    hostname: argocd.test.example.com
+    tls: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+controller:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+repoServer:
+  replicas: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+applicationSet:
+  replicas: 1
+notifications:
+  enabled: true

@@ -1,0 +1,13 @@
+image:
+  repository: ghcr.io/sheakimran/eks-istio-data-platform/payment-service
+
+istio:
+  host: payment-service.staging.example.com
+
+externalSecret:
+  enabled: true
+  remoteSecretName: eks-istio-data-platform/staging/payments
+
+env:
+  - name: DB_POOL_SIZE
+    value: "10"

@@ -1,0 +1,5 @@
+{{ .Release.Name }} is deployed.
+
+{{- if .Values.istio.host }}
+URL: https://{{ .Values.istio.host }}
+{{- end }}

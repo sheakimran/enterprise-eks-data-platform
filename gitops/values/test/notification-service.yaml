@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/sheakimran/eks-istio-data-platform/notification-service
+
+istio:
+  host: notification-service.test.example.com
+
+externalSecret:
+  enabled: false

@@ -1,0 +1,17 @@
+installCRDs: true
+replicaCount: 2
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: "__CERT_MANAGER_ROLE_ARN__"
+prometheus:
+  enabled: true
+  servicemonitor:
+    enabled: true
+    namespace: observability
+resources:
+  requests:
+    cpu: 20m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi

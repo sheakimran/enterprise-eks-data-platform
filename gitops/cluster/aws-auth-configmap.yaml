@@ -1,0 +1,20 @@
+# Replace the role ARN and add every IAM principal that needs kubectl access.
+# Get the role ARN from Terraform output: external_secrets_role_arn / karpenter_*_role_arn
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aws-auth
+  namespace: kube-system
+data:
+  mapRoles: |
+    - rolearn: arn:aws:iam::000000000000:role/eks-istio-data-platform-test-managed-node-role
+      username: system:node:{{EC2PrivateDNSName}}
+      groups:
+        - system:bootstrappers
+        - system:nodes
+    - rolearn: arn:aws:iam::000000000000:role/eks-istio-data-platform-test-bastion
+      username: eks-bastion
+      groups:
+        - system:masters
+  mapUsers: |
+    []

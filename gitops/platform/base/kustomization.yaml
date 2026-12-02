@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - external-secrets/clustersecretstore.yaml
+  - external-secrets/bootstrap-secrets.yaml
+  - cert-manager/clusterissuer.yaml
+  - cert-manager/certificate.yaml
+  - istio/gateway.yaml
+  - istio/peerauthentication.yaml
+  - istio/telemetry.yaml
+  - istio/observability-virtualservices.yaml
+  - karpenter/ec2nodeclass.yaml
+  - karpenter/nodepool-general.yaml
+  - karpenter/nodepool-kafka.yaml
+  - kafka/kafka.yaml
+  - kafka/controllers.yaml
+  - kafka/brokers.yaml
+  - kafka/topics.yaml
+  - kafka/networkpolicy.yaml
+  - redis/networkpolicy.yaml
+  - policies/kyverno-policies.yaml

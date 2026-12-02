@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/sheakimran/eks-istio-data-platform/cart-service
+
+istio:
+  host: cart-service.prod.example.com
+
+externalSecret:
+  enabled: false

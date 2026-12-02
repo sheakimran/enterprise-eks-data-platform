@@ -1,0 +1,16 @@
+replicas: 2
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: "__KARPENTER_CONTROLLER_ROLE_ARN__"
+settings:
+  clusterName: "__CLUSTER_NAME__"
+  clusterEndpoint: "__CLUSTER_ENDPOINT__"
+  interruptionQueue: "__INTERRUPTION_QUEUE__"
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi

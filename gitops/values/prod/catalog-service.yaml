@@ -1,0 +1,13 @@
+image:
+  repository: ghcr.io/sheakimran/eks-istio-data-platform/catalog-service
+
+istio:
+  host: catalog-service.prod.example.com
+
+externalSecret:
+  enabled: true
+  remoteSecretName: eks-istio-data-platform/prod/inventory
+
+env:
+  - name: DB_POOL_SIZE
+    value: "10"

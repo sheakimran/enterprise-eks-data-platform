@@ -1,0 +1,10 @@
+.git
+.github
+terraform
+gitops
+charts
+argocd
+docs
+**/__pycache__
+**/.pytest_cache
+*.md

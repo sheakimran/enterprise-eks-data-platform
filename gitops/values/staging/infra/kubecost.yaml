@@ -1,0 +1,17 @@
+global:
+  prometheus:
+    enabled: false
+    fqdn: kube-prometheus-stack-prometheus.observability.svc.cluster.local:9090
+  grafana:
+    enabled: false
+    fqdn: kube-prometheus-stack-grafana.observability.svc.cluster.local
+  notifications:
+    alertmanager:
+      enabled: false
+kubecostProductConfigs:
+  clusterName: "__CLUSTER_NAME__"
+  currencyCode: USD
+persistentVolume:
+  enabled: true
+  size: 20Gi
+  storageClass: gp3

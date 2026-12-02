@@ -1,0 +1,80 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: microservices
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - list:
+              elements:
+                - env: test
+                - env: staging
+                - env: prod
+          - list:
+              elements:
+                - service: api-gateway
+                  wave: "10"
+                - service: auth-service
+                  wave: "10"
+                - service: catalog-service
+                  wave: "10"
+                - service: cart-service
+                  wave: "10"
+                - service: order-service
+                  wave: "10"
+                - service: payment-service
+                  wave: "10"
+                - service: inventory-service
+                  wave: "10"
+                - service: shipping-service
+                  wave: "10"
+                - service: notification-service
+                  wave: "10"
+                - service: analytics-service
+                  wave: "10"
+                - service: search-service
+                  wave: "10"
+                - service: admin-service
+                  wave: "10"
+  template:
+    metadata:
+      name: "{{ .service }}-{{ .env }}"
+      labels:
+        platform.example.com/environment: "{{ .env }}"
+        platform.example.com/component: microservice
+      annotations:
+        argocd.argoproj.io/sync-wave: "{{ .wave }}"
+    spec:
+      project: platform
+      sources:
+        - repoURL: https://github.com/sheakimran/eks-istio-data-platform.git
+          targetRevision: main
+          path: charts/microservice
+          helm:
+            releaseName: "{{ .service }}"
+            valueFiles:
+              - $values/gitops/values/{{ .env }}/common.yaml
+              - $values/gitops/values/{{ .env }}/{{ .service }}.yaml
+        - repoURL: https://github.com/sheakimran/eks-istio-data-platform.git
+          targetRevision: main
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: apps
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+        retry:
+          limit: 5
+          backoff:
+            duration: 10s
+            factor: 2
+            maxDuration: 3m

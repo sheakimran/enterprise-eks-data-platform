@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: EKS, Istio and data platform workloads
+  sourceRepos:
+    - https://github.com/sheakimran/eks-istio-data-platform.git
+    - https://istio-release.storage.googleapis.com/charts
+    - https://prometheus-community.github.io/helm-charts
+    - https://grafana.github.io/helm-charts
+    - https://kiali.org/helm-charts
+    - https://kubecost.github.io/cost-analyzer/
+    - https://charts.external-secrets.io
+    - https://charts.jetstack.io
+    - https://kyverno.github.io/kyverno/
+    - https://kubernetes-sigs.github.io/metrics-server/
+    - https://strimzi.io/charts/
+    - https://charts.bitnami.com/bitnami
+    - oci://public.ecr.aws/karpenter
+  destinations:
+    - namespace: "*"
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  orphanedResources:
+    warn: true

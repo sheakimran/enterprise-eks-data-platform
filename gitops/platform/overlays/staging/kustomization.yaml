@@ -1,0 +1,99 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Gateway
+      name: public-gateway
+    patch: |-
+      - op: replace
+        path: /spec/servers/0/hosts/0
+        value: "*.staging.example.com"
+      - op: replace
+        path: /spec/servers/1/hosts/0
+        value: "*.staging.example.com"
+  - target:
+      kind: Certificate
+      name: wildcard
+    patch: |-
+      - op: replace
+        path: /spec/dnsNames/0
+        value: "*.staging.example.com"
+  - target:
+      kind: VirtualService
+      name: grafana
+    patch: |-
+      - op: replace
+        path: /spec/hosts/0
+        value: "grafana.staging.example.com"
+  - target:
+      kind: VirtualService
+      name: kiali
+    patch: |-
+      - op: replace
+        path: /spec/hosts/0
+        value: "kiali.staging.example.com"
+  - target:
+      kind: VirtualService
+      name: kubecost
+    patch: |-
+      - op: replace
+        path: /spec/hosts/0
+        value: "kubecost.staging.example.com"
+  - target:
+      kind: EC2NodeClass
+      name: default
+    patch: |-
+      - op: replace
+        path: /spec/role
+        value: "arn:aws:iam::__ACCOUNT_ID__:role/eks-istio-data-platform-staging-karpenter-node"
+      - op: replace
+        path: /spec/subnetSelectorTerms/0/tags/karpenter.sh~1discovery
+        value: eks-istio-data-platform-staging
+      - op: replace
+        path: /spec/securityGroupSelectorTerms/0/tags/karpenter.sh~1discovery
+        value: eks-istio-data-platform-staging
+      - op: add
+        path: /spec/tags/Environment
+        value: staging
+  - target:
+      kind: ExternalSecret
+      name: grafana-admin
+    patch: |-
+      - op: replace
+        path: /spec/data/0/remoteRef/key
+        value: eks-istio-data-platform/staging/grafana
+  - target:
+      kind: ExternalSecret
+      name: redis-auth
+    patch: |-
+      - op: replace
+        path: /spec/data/0/remoteRef/key
+        value: eks-istio-data-platform/staging/redis
+  - target:
+      kind: KafkaNodePool
+      name: controllers
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3
+      - op: replace
+        path: /spec/storage/volumes/0/size
+        value: 20Gi
+  - target:
+      kind: KafkaNodePool
+      name: brokers
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3
+      - op: replace
+        path: /spec/storage/volumes/0/size
+        value: 100Gi
+  - target:
+      kind: KafkaTopic
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3

@@ -1,0 +1,24 @@
+auth:
+  strategy: token
+deployment:
+  replicas: 2
+  ingress:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+external_services:
+  prometheus:
+    url: http://kube-prometheus-stack-prometheus.observability.svc.cluster.local:9090
+  grafana:
+    enabled: true
+    url: http://kube-prometheus-stack-grafana.observability.svc.cluster.local
+  tracing:
+    enabled: true
+    in_cluster_url: http://tempo.observability.svc.cluster.local:3200
+server:
+  web_root: /kiali

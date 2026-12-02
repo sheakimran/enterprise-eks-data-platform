@@ -1,0 +1,27 @@
+{{- if and .Values.istio.enabled .Values.istio.host }}
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ include "microservice.fullname" . }}
+  labels:
+    {{- include "microservice.labels" . | nindent 4 }}
+spec:
+  hosts:
+    - {{ .Values.istio.host | quote }}
+  gateways:
+    - {{ .Values.istio.gateway }}
+  http:
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: {{ include "microservice.fullname" . }}
+            port:
+              number: {{ .Values.service.port }}
+      retries:
+        attempts: {{ .Values.istio.retries }}
+        perTryTimeout: 2s
+        retryOn: 5xx,reset,connect-failure
+      timeout: {{ .Values.istio.timeout }}
+{{- end }}

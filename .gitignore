@@ -1,0 +1,41 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+backend.hcl
+*.auto.tfvars
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Secrets and local files
+.env
+.env.*
+!.env.example
+kubeconfig*
+*.pem
+*.key
+!.github/**/*.key
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Rendered output
+build/
+dist/
+coverage/
+sbom/
+*.sarif
